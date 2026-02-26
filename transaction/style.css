@@ -1,0 +1,401 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+}
+
+/* ---------- TRANSITION BOXES ---------- */
+
+.demoRow {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.box {
+    width: 260px;
+    min-height: 120px;
+    display: grid;
+    place-items: center;
+    background-color: #eee;
+    border-radius: 10px;
+}
+
+/* Abrupt change */
+.demoBox:hover {
+    background-color: orange;
+    transform: scale(1.1);
+}
+
+/* Smooth transition */
+.smooth {
+    transition: background-color 800ms ease,
+                transform 800ms ease;
+}
+
+/* ---------- BUTTON ACTIVE ---------- */
+
+.btn {
+    margin: 12px;
+    padding: 10px 20px;
+    border: 2px solid #333;
+    background-color: transparent;
+    cursor: pointer;
+    transition: transform 0.1s ease,
+                background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #f0f0f0;
+}
+
+.btn:active {
+    transform: scale(0.9);
+    background-color: #333;
+    color: white;
+}
+
+/* ---------- FORM ---------- */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 300px;
+}
+
+.form input {
+    padding: 10px;
+    border: 2px solid #333;
+    border-radius: 5px;
+    transition: border-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+.pw:focus {
+    border-color: blue;
+    transform: scale(1.02);
+    outline: none;
+}
+
+.pw:invalid {
+    border-color: red;
+}
+
+.pw:valid {
+    border-color: green;
+}
+
+/* ---------- WOBBLE ANIMATION ---------- */
+
+.wobbleWrapper {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+@keyframes wobble {
+    0%   { transform: rotate(-8deg); }
+    100% { transform: rotate(8deg); }
+}
+
+/* Checkbox-controlled wobble */
+#wobbleToggle:checked ~ .wobbleBtn {
+    animation: wobble 300ms alternate infinite ease-in-out;
+}
+
+/* ---------- NEW KF EXAMPLE SECTION ---------- */
+
+.kf-example {
+    margin-top: 30px;
+}
+
+/* Every direct div inside .kf-example will wobble */
+.kf-example > div {
+    display: grid;
+    place-items: center;
+    width: 200px;
+    height: 100px;
+    margin: 10px 0;
+    background-color: yellow;
+    border: 2px solid black;
+    animation: wobble 300ms alternate infinite ease-in-out;
+}
+
+div {
+    display: grid;
+    grid-auto-flow: column;
+    > div {
+        background: var(--clr-primary-button);
+        &:nth-child(5n) {
+            background: var(--clr-accent);
+        }
+    }
+}
+
+/* javascript is used to configure individual divs */
+
+/* All divs start at 10% height */
+.current div > div {
+    scale: 1 0.1;
+    animation: shrink infinite alternate;
+}
+
+/* animating the y-scale value to take the full height */
+@keyframes shrink {
+     0%  { scale: 1 0; }
+    100% {scale: 1 1;}
+}
+
+.shrinkSection {
+    margin-top: 40px;
+}
+
+.shrinkSection > div {
+    width: 200px;
+    height: 120px;
+    background: tomato;
+    border: 2px solid black;
+    display: grid;
+    place-items: center;
+    margin: 10px 0;
+
+    transform-origin: top; /* important */
+    animation: shrink 800ms ease-out infinite alternate;
+}
+
+/*Rotating by a given angle*/
+@keyframes myRotate {
+      0% { rotate: -0.3turn; }
+    100% { rotate:  0.3turn; }
+}
+.rotateSection {
+    margin-top: 40px;
+}
+
+.rotateSection > div {
+    width: 200px;
+    height: 120px;
+    display: grid;
+    place-items: center;
+    background-color: lightgreen;
+    border: 2px solid black;
+    margin: 10px 0;
+
+    animation: myRotate 1s ease-in-out infinite alternate;
+}
+
+@keyframes myTranslate {
+    0%   { transform: translateX(-30%); }
+    100% { transform: translateX(30%); }
+}
+
+.moveBoxSection {
+    margin-top: 40px;
+}
+
+.moveBoxSection > div {
+    width: 150px;
+    height: 100px;
+    background: skyblue;
+    display: grid;
+    place-items: center;
+    animation: myTranslate 1s ease-in-out infinite alternate;
+}
+
+@keyframes myScale {
+    0%   { transform: scale(0.75, 1.5); }
+    50%  { transform: scale(1.1, 0.9); }
+    100% { transform: scale(1.5, 0.75); }
+}
+
+.scaleSection {
+    margin-top: 40px;
+}
+
+.scaleSection > div {
+    width: 200px;
+    height: 120px;
+    background: mediumseagreen;
+    border: 2px solid black;
+    display: grid;
+    place-items: center;
+    margin: 20px 0;
+
+    animation: myScale 1s ease-in-out infinite alternate;
+}
+
+
+@keyframes mySkew {
+      0% { transform: skew(-10deg, -15deg); }
+    100% { transform: skew( 10deg,  15deg); }
+}
+.skewSection {
+    margin-top: 40px;
+}
+
+.skewSection > div {
+    width: 200px;
+    height: 120px;
+    background: lightcoral;
+    border: 2px solid black;
+    display: grid;
+    place-items: center;
+    margin: 15px 0;
+
+    animation: mySkew 1s ease-in-out infinite alternate;
+}
+
+
+li:hover::marker {
+    content: '😀';
+}
+
+li:hover::marker {
+    content: '😀';
+}
+
+
+.surrounded {
+    &::before,
+    &::after {
+        background-color: yellow; 
+    }
+    &::before {
+        content: "before ";
+    }
+    &::after {
+        content: " after";
+    }
+}.surrounded {
+    &::before,
+    &::after {
+        background-color: yellow; 
+    }
+    &::before {
+        content: "before ";
+    }
+    &::after {
+        content: " after";
+    }
+}
+
+.surrounded2 {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-template-columns: auto auto;
+  place-content: center;
+  &::before, 
+  &::after {
+    content: "💀";
+    background: black;
+    padding-block: 0.25rem;
+  }
+}
+
+.fancy-underline {
+    display: grid;
+    grid-template-rows: auto 3px;
+    justify-content: center;
+    &::after {
+        content: "";
+        justify-self: center;
+        background-color: blue; 
+        width: 0;
+        transition: 300ms;
+    }
+    &:hover::after { width: 100%; }
+}
+
+/* Default (Light Theme) */
+.page {
+  --bg: white;
+  --text: black;
+  --primary: royalblue;
+
+  background: var(--bg);
+  color: var(--text);
+  padding: 20px;
+  transition: 300ms;
+}
+
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+}
+
+/* Dark Theme Override */
+#themeToggle:checked ~ .page {
+  --bg: #1e1e1e;
+  --text: white;
+  --primary: orange;
+}
+@keyframes wobble {
+    0%   { transform: rotate(-10deg); }
+    100% { transform: rotate(10deg); }
+}
+.wobbleControl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: blueviolet;
+}
+.tracks{
+    display:grid;
+    gap: 18px;
+    margin-top: 14px;
+    max-width: 760px;
+}
+
+.trackTitle{
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.bars {
+    display: grid;
+    grid-auto-flow: column;
+    gap: 4px;
+    align-items: end;
+    height: 70px;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+}
+
+.bar{
+    width: 10px;
+    height: 10px;
+    border-radius: 4px;
+    border: 1px solid #222;
+animation-name: shrink;
+animation-duration: 700ms;
+animation-iteration-count: infinite;
+animation-direction: alternate;
+}
+
+@keyframes shrink {
+    100% {transform: scaleY(4);}
+}
+
+.timing-linear .bar { animation-timing-function: linear;}
+.timing-ease-in-out .bar {animation-timing-function: ease-in-out;}
+.timing-ease-in-out .bar { animation-timing-function: ease-in;}
+.timing-ease-in-out .bar { animation-timing-function: ease-out;}
+
+.bar {
+    width: 10px;
+    height: 10px;
+    border-radius: 4px;
+    
+}
+#mainCanvas {
+  background-color: lightgray;
+  border: 3px solid black;
+  display: block;
+  margin: 20px auto;
+}

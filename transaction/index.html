@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Transitions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>CSS Transitions</h1>
+
+    <!-- Transition Demo -->
+    <div class="demoRow">
+        <div class="box demoBox">
+            I will change abruptly
+        </div>
+
+        <div class="box demoBox smooth">
+            I will change smoothly
+        </div>
+    </div>
+
+    <h2>Pseudo-class Practice</h2>
+
+    <!-- Active Button -->
+    <button class="btn">Click me!</button>
+
+    <!-- Form Section -->
+    <div class="form">
+        <p>Pick a color:</p>
+        <label><input type="radio" name="c"> Red</label>
+        <label><input type="radio" name="c"> Green</label>
+        <label><input type="radio" name="c"> Blue</label>
+
+        <label>
+            Password (8+ characters):
+            <input class="pw"
+                   type="password"
+                   minlength="8"
+                   required
+                   placeholder="8 characters minimum">
+        </label>
+    </div>
+
+    <!-- Wobble Section (WRAPPED TO GUARANTEE WORKING) -->
+    <div class="wobbleWrapper">
+        <input type="checkbox" id="wobbleToggle">
+        <label for="wobbleToggle">Enable wobble animation</label>
+
+        <button class="btn wobbleBtn">Wobble me!</button>
+    </div>
+
+    <div class="kf-example">
+        <div>Wobble me!</div>
+    <div>Animated Box 1</div>
+    <div>Animated Box 2</div>
+</div>
+
+<h2>Scale Y Animation</h2>
+
+<div class="shrinkSection">
+    <div>Shrink</div>
+</div>
+
+<h2>Rotate Animation</h2>
+
+<div class="rotateSection">
+    <div>Rotating Box 1</div>
+    <div>Rotating Box 2</div>
+</div>
+
+<h2>Moving Box Animation</h2>
+<div class="moveBoxSection">
+    <div>Moving Box</div>
+</div>
+
+<h2>Scale Animation</h2>
+
+<div class="scaleSection">
+    <div>Scaling Box</div>
+</div>
+
+<h2>Skew Animation</h2>
+
+<div class="skewSection">
+    <div>Skewing Box</div>
+</div>
+
+<ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+</ul>
+
+
+<p class="surrounded">Hello World</p>
+
+<p class="surrounded2">Hello World</p>
+
+<p class="fancy-underline">Hover Over Me</p>
+
+<label>
+  <input type="checkbox" id="themeToggle">
+  Dark Mode
+</label>
+<div class="tracks">
+    <div class="track">
+        <div class="trackTitle">linear</div>
+        <div class="bars timing-linear" data-counts="24"></div>
+</div>
+<div class="track">
+        <div class="trackTitle">ease-in-out</div>
+        <div class="bars timing-ease-in-out" data-counts="24"></div>
+</div>
+<div class="track">
+        <div class="trackTitle">ease-in</div>
+        <div class="bars timing-ease-in" data-counts="24"></div>
+</div>
+<div class="track">
+        <div class="trackTitle">ease-out</div>
+        <div class="bars timing-ease-out" data-counts="24"></div>
+</div>
+
+
+<div class="page">
+  <h1>My Website</h1>
+  <button class="btn">Click Me</button>
+  <p>This is themed content.</p>
+  <div class="wobbleControl">
+    <input type="checkbox" id="wobbleToggle">
+    <label for="wobbleToggle">Enable wobble animation</label>
+    <button class="btn wobbleBtn">Wobble me!</button>
+</div>
+</div>
+<script src="app.js"></script>
+<canvas id="mainCanvas" width="600" height="400"></canvas>
+
+<p id="question"></p>
+<input id="answer" placeholder="Your answer" />
+<button id="check">Submit</button>
+
+<p>Correct: <span id="score">0</span> / 5</p>
+</body>
+</html>
